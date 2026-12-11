@@ -50,8 +50,8 @@
   font-weight:700;font-size:0.98rem;text-decoration:none;transition:transform .2s var(--ease),background .2s,border-color .2s;}
 .btn-lg.pri{background:var(--amber);color:var(--navy);box-shadow:0 10px 30px -10px rgba(245,166,35,0.6);}
 .btn-lg.pri:hover{background:#ffb83d;transform:translateY(-2px);}
-.btn-lg.sec{color:#fff;border:1px solid rgba(255,255,255,0.22);}
-.btn-lg.sec:hover{border-color:#fff;transform:translateY(-2px);}
+.btn-lg.ghost{color:#fff;border:1px solid rgba(255,255,255,0.22);}
+.btn-lg.ghost:hover{border-color:#fff;transform:translateY(-2px);}
 .btn-lg.dark{background:var(--navy);color:#fff;}
 .btn-lg.dark:hover{background:var(--navy-mid);transform:translateY(-2px);}
 .hero-note{margin-top:1.6rem;font-size:0.86rem;color:rgba(255,255,255,0.55);}
@@ -233,7 +233,7 @@ const db=createClient(SUPABASE_URL,SUPABASE_ANON);
       <p class="hero-sub">Upload your resume and get a coach's read in about a minute: what's strong, what's going stale, and the one AI skill worth learning next. Then pick a named target role and see real openings scored against it.</p>
       <div class="hero-ctas">
         <a href="/resume.html" class="btn-lg pri" onclick="if(window.posthog)window.posthog.capture('CTA: hero-start-read');">Get my resume read &rarr;</a>
-        <a href="/pathways/" class="btn-lg sec">See the pathways</a>
+        <a href="/pathways/" class="btn-lg ghost">See the pathways</a>
       </div>
       <p class="hero-note">Built for mid-career people whose work is shifting under them. Run by <a href="/about.html">Justin Flowers</a>, not a recruiter reselling your data.</p>
     </div>
@@ -320,7 +320,7 @@ const db=createClient(SUPABASE_URL,SUPABASE_ANON);
       <p class="lede">Pulled daily from USAJobs.gov and filtered for roles a career changer can realistically land. Closed postings drop off on their own, so you are not chasing ghosts.</p>
       <div class="jobs-ctas">
         <a href="jobs.html" class="btn-lg pri">Browse open roles &rarr;</a>
-        <a href="/resume.html" class="btn-lg sec">Score them against my resume</a>
+        <a href="/resume.html" class="btn-lg ghost">Score them against my resume</a>
       </div>
     </div>
     <div class="job-list rv d1" id="feat-jobs" aria-live="polite"></div>
@@ -416,7 +416,7 @@ const db=createClient(SUPABASE_URL,SUPABASE_ANON);
     <p class="lede">Upload your resume. In about a minute you will know what is working, what is not, and where to aim next. Free and private. You sign in with just your email.</p>
     <div class="hero-ctas">
       <a href="/resume.html" class="btn-lg pri" onclick="if(window.posthog)window.posthog.capture('CTA: closing-start-read');">Get my resume read &rarr;</a>
-      <a href="jobs.html" class="btn-lg sec">Browse open roles</a>
+      <a href="jobs.html" class="btn-lg ghost">Browse open roles</a>
     </div>
   </div>
 </section>
