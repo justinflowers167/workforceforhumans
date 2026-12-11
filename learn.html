@@ -497,10 +497,10 @@ const db=createClient(SUPABASE_URL,SUPABASE_ANON);
     <div class="rv" style="text-align:center;max-width:620px;margin:0 auto;">
       <div class="eye" style="justify-content:center;">What's included &middot; free</div>
       <h2 class="sec-h2">Everything WFH offers, at<br/><em>zero cost.</em></h2>
-      <p class="sec-sub" style="margin:0 auto;">I'm a solo founder building this around a day job. Paid coaching is paused while I can't deliver it the way it deserves to be delivered. What's below is what you get &mdash; free during our launch quarter &mdash; and it's what stays free as the platform grows.</p>
+      <p class="sec-sub" style="margin:0 auto;">I'm a solo founder building this around a day job. Paid coaching is paused while I can't deliver it the way it deserves to be delivered. What's below is what you get &mdash; free, and it's what stays free as the platform grows.</p>
     </div>
     <div class="free-card rv d1">
-      <div class="free-badge">Launch quarter &middot; free for everyone</div>
+      <div class="free-badge">Free for everyone</div>
       <h3 class="free-h3">Your full Workforce for Humans toolkit</h3>
       <ul class="free-feats">
         <li><strong>Adaptation Assessment.</strong> Upload your resume, get a coach's read in about a minute &mdash; what's strong, what's stale, where the work is shifting.</li>
@@ -524,17 +524,13 @@ const db=createClient(SUPABASE_URL,SUPABASE_ANON);
   </div>
 </section>
 
-<!-- NEWSLETTER -->
+<!-- START CTA -->
 <section class="nl-sec">
   <div class="nl-inner">
     <div class="rv">
-      <h2 class="nl-h2">Weekly career insights<br/>to your inbox.</h2>
-      <p class="nl-p">New certifications worth getting, salary data, hiring trends, and jobs matched to your skills. No fluff.</p>
-      <form class="nl-form" onsubmit="doSub(event)">
-        <input type="email" id="nl-e" placeholder="your@email.com" required/>
-        <button type="submit" class="btn-amber">Subscribe</button>
-      </form>
-      <p class="nl-note" id="nl-m">Privacy first — we never sell your data.</p>
+      <h2 class="nl-h2">Start with<br/>your resume.</h2>
+      <p class="nl-p">Get a coach's read in about a minute, pick a pathway, and get a Friday digest of new roles scored against it.</p>
+      <a href="/resume.html" class="btn-amber" style="display:inline-block;padding:0.95rem 1.8rem;text-decoration:none;">Get my resume read &rarr;</a>
     </div>
   </div>
 </section>
@@ -609,22 +605,6 @@ function sendMsg(){
       chatStep++;body.scrollTop=body.scrollHeight;
     },1200);
   },300);
-}
-
-// Newsletter
-// Same fix as index.html doSubscribe() — supabase-js resolves with {error}
-// instead of throwing, so a bare `await` reported success on every failed
-// write. (Fixed 2026-08-02; see git history.)
-async function doSub(e){
-  e.preventDefault();
-  const email=document.getElementById('nl-e').value.trim();
-  const msg=document.getElementById('nl-m');
-  try{
-    const {error}=await db.from('newsletter_subscribers').upsert({email,is_active:true,interests:['learning','jobs']},{onConflict:'email'});
-    if(error)throw error;
-    msg.textContent='✓ You\'re on the list. We\'ll be in touch.';msg.style.color='#6bcf85';
-    document.getElementById('nl-e').value='';
-  }catch{msg.textContent='That didn\'t go through — please try again.';msg.style.color='';}
 }
 
 // Tab highlight on scroll (only in-page anchor sections)

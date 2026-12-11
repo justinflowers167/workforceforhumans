@@ -4,21 +4,21 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Workforce for Humans — The adaptation platform for your next career chapter</title>
-<meta name="description" content="A real plan for the next version of your career. Coach-led adaptation for displaced and pivoting knowledge workers — pathways, AI fluency, and placement."/>
+<meta name="description" content="A real plan for the next version of your career. A coach-style resume read in about a minute, named target roles, and live federal openings scored against your plan. Free."/>
 <link rel="canonical" href="https://workforceforhumans.com/"/>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
 <meta name="theme-color" content="#0f1829"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Workforce for Humans"/>
 <meta property="og:title" content="Workforce for Humans — The adaptation platform for your next career chapter"/>
-<meta property="og:description" content="A real plan for the next version of your career. Coach-led adaptation for displaced and pivoting knowledge workers — pathways, AI fluency, and placement."/>
+<meta property="og:description" content="A real plan for the next version of your career. A coach-style resume read in about a minute, named target roles, and live federal openings scored against your plan. Free."/>
 <meta property="og:url" content="https://workforceforhumans.com/"/>
 <meta property="og:image" content="https://workforceforhumans.com/assets/og-default.svg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Workforce for Humans — The adaptation platform for your next career chapter"/>
-<meta name="twitter:description" content="A real plan for the next version of your career. Coach-led adaptation for displaced and pivoting knowledge workers — pathways, AI fluency, and placement."/>
+<meta name="twitter:description" content="A real plan for the next version of your career. A coach-style resume read in about a minute, named target roles, and live federal openings scored against your plan. Free."/>
 <meta name="twitter:image" content="https://workforceforhumans.com/assets/og-default.svg"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Workforce for Humans","url":"https://workforceforhumans.com/","logo":"https://workforceforhumans.com/assets/og-default.svg","email":"hello@workforceforhumans.com"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Workforce for Humans","url":"https://workforceforhumans.com/","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://workforceforhumans.com/jobs?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
@@ -27,306 +27,188 @@
 <link rel="stylesheet" href="/assets/site.css"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-/* HERO */
-.hero{min-height:100vh;background:var(--navy);display:flex;flex-direction:column;
-  justify-content:center;position:relative;overflow:hidden;}
-.hero-bg{position:absolute;inset:0;
-  background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(245,166,35,0.08) 0%,transparent 60%),
-    linear-gradient(160deg,#0f1829 0%,#1a2340 50%,#0f1829 100%);}
-.hero-grid{position:absolute;inset:0;
-  background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
-  background-size:60px 60px;
-  mask-image:radial-gradient(ellipse 70% 70% at 60% 40%,black 20%,transparent 70%);}
-.hero-content{position:relative;z-index:2;max-width:1280px;margin:0 auto;
-  padding:4rem 5vw;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:0.6rem;
-  background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.25);
-  border-radius:100px;padding:0.35rem 1rem;font-size:0.78rem;font-weight:600;
-  color:var(--amber);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1.5rem;}
-.hero-dot{width:6px;height:6px;background:var(--amber);border-radius:50%;
-  animation:pulse 2s ease-in-out infinite;}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.75);}}
-.hero-h1{font-family:var(--font-d);font-size:clamp(2.8rem,5.5vw,4.5rem);color:#fff;
-  line-height:1.05;font-weight:900;letter-spacing:-0.025em;margin-bottom:1.5rem;}
-.hero-h1 em{color:var(--amber);font-style:italic;}
-.hero-h1 .line{display:block;overflow:hidden;}
-.hero-h1 .line span{display:block;animation:slideup 0.8s var(--ease) both;}
-.hero-h1 .line:nth-child(2) span{animation-delay:0.1s;}
-.hero-h1 .line:nth-child(3) span{animation-delay:0.2s;}
-@keyframes slideup{from{transform:translateY(100%);}to{transform:translateY(0);}}
-.hero-sub{color:rgba(255,255,255,0.55);font-size:1.05rem;font-weight:300;
-  line-height:1.75;margin-bottom:2.5rem;max-width:520px;
-  animation:fadein 1s 0.4s both;}
-@keyframes fadein{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;animation:fadein 1s 0.6s both;}
-.btn-hero-primary{background:var(--amber);color:var(--navy);border:none;border-radius:10px;
-  padding:0.95rem 1.6rem;font-family:var(--font-b);font-size:0.98rem;font-weight:700;
-  text-decoration:none;display:inline-block;transition:all 0.2s;box-shadow:0 6px 24px rgba(245,166,35,0.25);}
-.btn-hero-primary:hover{background:var(--amber-dk);transform:translateY(-1px);}
-.btn-hero-secondary{color:#fff;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.18);
-  border-radius:10px;padding:0.95rem 1.5rem;font-family:var(--font-b);font-size:0.98rem;
-  font-weight:600;text-decoration:none;display:inline-block;transition:all 0.2s;}
-.btn-hero-secondary:hover{background:rgba(255,255,255,0.08);border-color:rgba(245,166,35,0.4);color:var(--amber);}
-.hero-trust{font-size:0.86rem;color:rgba(255,255,255,0.55);line-height:1.65;
-  max-width:520px;animation:fadein 1s 0.8s both;}
-.hero-trust a{color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(245,166,35,0.4);padding-bottom:1px;}
-.hero-trust a:hover{border-bottom-color:var(--amber);}
-.hero-right{display:flex;flex-direction:column;gap:1rem;animation:fadein 1s 0.8s both;}
-.stat-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);
-  border-radius:16px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;
-  transition:all 0.3s;}
-.stat-card:hover{background:rgba(255,255,255,0.08);transform:translateX(4px);}
-.stat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;
-  justify-content:center;font-size:1.3rem;flex-shrink:0;}
-.stat-icon.a{background:rgba(245,166,35,0.15);}
-.stat-icon.g{background:rgba(31,107,53,0.2);}
-.stat-icon.t{background:rgba(200,95,62,0.15);}
-.stat-icon.m{background:rgba(139,168,181,0.15);}
-.stat-num{font-family:var(--font-d);font-size:1.6rem;color:#fff;font-weight:700;line-height:1;margin-bottom:2px;}
-.stat-lbl{font-size:0.82rem;color:rgba(255,255,255,0.45);}
-.stat-badge{font-size:0.72rem;color:#6bcf85;background:rgba(31,107,53,0.2);
-  border-radius:100px;padding:2px 8px;margin-left:auto;white-space:nowrap;}
+/* ── HERO ─────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;
+  padding:clamp(4.5rem,10vw,8rem) 0 clamp(3.5rem,7vw,5.5rem);}
+.hero::before{content:'';position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;
+  background:radial-gradient(circle at center,rgba(245,166,35,0.16),transparent 62%);pointer-events:none;}
+.hero::after{content:'';position:absolute;inset:auto auto -30% -15%;width:55vw;height:55vw;max-width:700px;max-height:700px;
+  background:radial-gradient(circle at center,rgba(200,95,62,0.14),transparent 65%);pointer-events:none;}
+.hero-in{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 5vw;
+  display:grid;grid-template-columns:1.15fr 0.85fr;gap:clamp(2.5rem,5vw,5rem);align-items:center;}
+.chip{display:inline-flex;align-items:center;gap:0.55rem;padding:0.4rem 0.95rem;border-radius:999px;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+  font-size:0.8rem;font-weight:500;color:rgba(255,255,255,0.8);margin-bottom:1.6rem;}
+.chip i{width:7px;height:7px;border-radius:50%;background:#5fd68a;box-shadow:0 0 0 4px rgba(95,214,138,0.18);}
+.hero h1{font-family:var(--font-d);font-weight:800;font-size:clamp(2.6rem,5.4vw,4.6rem);
+  line-height:1.04;letter-spacing:-0.03em;text-wrap:balance;margin-bottom:1.4rem;}
+.hero h1 em{font-style:italic;color:var(--amber);}
+.hero-sub{font-size:clamp(1.02rem,1.3vw,1.15rem);line-height:1.7;color:rgba(255,255,255,0.72);
+  max-width:34rem;margin-bottom:2.2rem;text-wrap:pretty;}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;}
+.btn-lg{display:inline-flex;align-items:center;gap:0.5rem;padding:1rem 1.6rem;border-radius:12px;
+  font-weight:700;font-size:0.98rem;text-decoration:none;transition:transform .2s var(--ease),background .2s,border-color .2s;}
+.btn-lg.pri{background:var(--amber);color:var(--navy);box-shadow:0 10px 30px -10px rgba(245,166,35,0.6);}
+.btn-lg.pri:hover{background:#ffb83d;transform:translateY(-2px);}
+.btn-lg.sec{color:#fff;border:1px solid rgba(255,255,255,0.22);}
+.btn-lg.sec:hover{border-color:#fff;transform:translateY(-2px);}
+.btn-lg.dark{background:var(--navy);color:#fff;}
+.btn-lg.dark:hover{background:var(--navy-mid);transform:translateY(-2px);}
+.hero-note{margin-top:1.6rem;font-size:0.86rem;color:rgba(255,255,255,0.55);}
+.hero-note a{color:rgba(255,255,255,0.85);text-decoration:underline;text-underline-offset:3px;}
 
-/* TRUST BAR */
-.trust-bar{background:#fff;border-bottom:1px solid var(--stone);padding:0.85rem 0;}
-.trust-inner{max-width:1280px;margin:0 auto;padding:0 5vw;
-  display:flex;align-items:center;gap:2rem;flex-wrap:wrap;justify-content:space-between;}
-.trust-label{font-size:0.75rem;color:var(--slate-lt);text-transform:uppercase;
-  letter-spacing:0.1em;font-weight:600;white-space:nowrap;}
-.trust-logos{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;}
-.trust-co{font-family:var(--font-d);font-size:0.92rem;color:var(--stone-dk);
-  font-weight:700;opacity:0.6;transition:opacity 0.2s;}
-.trust-co:hover{opacity:1;}
+/* Example read card */
+.read-card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,0.09),rgba(255,255,255,0.04));
+  border:1px solid rgba(255,255,255,0.14);border-radius:24px;padding:1.6rem;backdrop-filter:blur(12px);
+  box-shadow:0 30px 80px -30px rgba(0,0,0,0.6);}
+.rc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;}
+.rc-label{font-family:var(--font-m);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.55);}
+.rc-tag{font-size:0.72rem;font-weight:600;padding:0.25rem 0.6rem;border-radius:999px;background:rgba(245,166,35,0.16);color:var(--amber);}
+.rc-role{font-family:var(--font-d);font-size:1.25rem;font-weight:700;margin-bottom:0.25rem;}
+.rc-from{font-size:0.84rem;color:rgba(255,255,255,0.6);margin-bottom:1.2rem;}
+.rc-row{display:grid;grid-template-columns:auto 1fr;gap:0.8rem;align-items:start;padding:0.85rem 0;border-top:1px solid rgba(255,255,255,0.08);}
+.rc-dot{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:0.8rem;font-weight:700;}
+.rc-dot.g{background:rgba(95,214,138,0.16);color:#5fd68a;}
+.rc-dot.a{background:rgba(245,166,35,0.16);color:var(--amber);}
+.rc-dot.t{background:rgba(200,95,62,0.2);color:#ef8f6e;}
+.rc-k{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:rgba(255,255,255,0.5);margin-bottom:0.15rem;}
+.rc-v{font-size:0.92rem;line-height:1.5;color:rgba(255,255,255,0.9);}
+.rc-foot{margin-top:0.9rem;font-size:0.75rem;color:rgba(255,255,255,0.45);}
 
-/* SECTIONS */
-section{padding:6rem 0;}
-.h2{font-family:var(--font-d);font-size:clamp(2rem,4vw,3rem);color:var(--navy);
-  font-weight:900;line-height:1.1;letter-spacing:-0.02em;margin-bottom:1rem;}
-.h2 em{color:var(--terra);font-style:italic;}
-.sub{font-size:1rem;color:var(--slate);font-weight:300;max-width:520px;line-height:1.75;}
+/* Live strip */
+.live{position:relative;z-index:1;max-width:1200px;margin:clamp(3rem,6vw,4.5rem) auto 0;padding:0 5vw;}
+.live-in{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,0.1);border-radius:18px;overflow:hidden;}
+.live-cell{padding:1.3rem 1.5rem;background:rgba(255,255,255,0.03);}
+.live-cell+.live-cell{border-left:1px solid rgba(255,255,255,0.1);}
+.live-n{font-family:var(--font-d);font-size:clamp(1.7rem,2.6vw,2.2rem);font-weight:800;color:#fff;line-height:1.1;}
+.live-l{font-size:0.84rem;color:rgba(255,255,255,0.6);margin-top:0.25rem;}
 
-/* HOW IT WORKS */
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3.5rem;}
-.how-card{background:#fff;border:1px solid var(--stone);border-radius:20px;
-  padding:2.25rem;position:relative;overflow:hidden;transition:all 0.3s;}
-.how-card:hover{box-shadow:var(--sh-md);transform:translateY(-4px);}
-.how-step{font-family:var(--font-m);font-size:0.72rem;color:var(--mist);
-  font-weight:500;letter-spacing:0.08em;margin-bottom:1.25rem;}
-.how-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;
-  justify-content:center;font-size:1.5rem;margin-bottom:1.25rem;}
-.hi-a{background:var(--amber-lt);}
-.hi-t{background:var(--terra-lt);}
-.hi-g{background:var(--green-lt);}
-.how-h3{font-family:var(--font-d);font-size:1.25rem;font-weight:700;color:var(--navy);margin-bottom:0.75rem;}
-.how-p{font-size:0.9rem;color:var(--slate);line-height:1.75;font-weight:300;}
-.how-card::after{content:attr(data-n);position:absolute;right:1.5rem;top:1.5rem;
-  font-family:var(--font-d);font-size:4rem;font-weight:900;color:rgba(15,24,41,0.04);line-height:1;}
+/* ── SHARED SECTIONS ─────────────────────────────── */
+.sec{padding:clamp(4.5rem,9vw,7.5rem) 0;}
+.sec.alt{background:#fff;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 5vw;}
+.h2{font-family:var(--font-d);font-size:clamp(2rem,3.8vw,3.1rem);font-weight:800;line-height:1.08;
+  letter-spacing:-0.025em;color:var(--navy);text-wrap:balance;margin:0.6rem 0 1rem;}
+.h2 em{font-style:italic;color:var(--terra);}
+.lede{font-size:1.06rem;line-height:1.75;color:var(--slate);max-width:38rem;text-wrap:pretty;}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem;}
+.link-arrow{font-weight:700;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--amber);padding-bottom:2px;white-space:nowrap;}
+.link-arrow:hover{color:var(--amber-dk);}
 
-/* PATHWAYS PREVIEW */
-.pw-sec{background:var(--cream);padding:6rem 0;}
-.pw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
-.pw-card{background:#fff;border:1px solid var(--stone);border-radius:18px;
-  padding:1.75rem;text-decoration:none;display:flex;flex-direction:column;
-  transition:all 0.25s;position:relative;overflow:hidden;}
-.pw-card:hover{box-shadow:var(--sh-md);transform:translateY(-3px);border-color:var(--amber);}
-.pw-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--amber);
-  transform:scaleY(0);transform-origin:top;transition:transform 0.25s;}
-.pw-card:hover::before{transform:scaleY(1);}
-.pw-tag{display:inline-flex;align-items:center;gap:0.4rem;font-family:var(--font-m);
-  font-size:0.7rem;font-weight:500;color:var(--terra);letter-spacing:0.08em;
-  text-transform:uppercase;margin-bottom:1rem;}
-.pw-h3{font-family:var(--font-d);font-size:1.3rem;color:var(--navy);font-weight:700;
-  line-height:1.2;margin-bottom:0.6rem;}
-.pw-from{font-size:0.85rem;color:var(--slate);line-height:1.55;margin-bottom:1.1rem;}
-.pw-from strong{color:var(--navy);font-weight:600;}
-.pw-meta{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:auto;padding-top:1rem;
-  border-top:1px solid var(--stone);}
-.pw-meta span{font-size:0.74rem;color:var(--slate-lt);background:var(--cream);
-  border:1px solid var(--stone);border-radius:100px;padding:3px 10px;}
-.pw-foot{display:flex;align-items:center;gap:0.5rem;margin-top:0.9rem;
-  font-size:0.85rem;font-weight:600;color:var(--navy);}
-.pw-foot::after{content:'→';transition:transform 0.2s;}
-.pw-card:hover .pw-foot::after{transform:translateX(4px);}
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.step{background:#fff;border:1px solid var(--stone);border-radius:22px;padding:2rem;transition:transform .3s var(--ease),box-shadow .3s;}
+.step:hover{transform:translateY(-4px);box-shadow:var(--sh-md);}
+.step-n{font-family:var(--font-m);font-size:0.78rem;color:var(--amber-txt);background:var(--amber-lt);
+  display:inline-block;padding:0.25rem 0.6rem;border-radius:6px;margin-bottom:1.3rem;}
+.step h3{font-family:var(--font-d);font-size:1.35rem;color:var(--navy);margin-bottom:0.6rem;}
+.step p{font-size:0.95rem;line-height:1.7;color:var(--slate);}
 
-/* FIND WORK */
-.find-wrap{background:var(--navy);}
-.find-inner{max-width:1280px;margin:0 auto;padding:6rem 5vw;
-  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
-.mini-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
-  border-radius:14px;padding:1.25rem 1.5rem;cursor:pointer;transition:all 0.25s;
-  text-decoration:none;display:block;margin-bottom:1rem;}
-.mini-card:hover{background:rgba(255,255,255,0.09);border-color:rgba(245,166,35,0.3);transform:translateX(4px);}
-.mini-card.feat{border-color:rgba(245,166,35,0.25);background:rgba(245,166,35,0.05);}
-.mc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:0.75rem;}
-.mc-title{font-family:var(--font-d);font-size:1rem;color:#fff;font-weight:700;margin-bottom:3px;}
-.mc-emp{font-size:0.82rem;color:rgba(255,255,255,0.45);}
-.mc-badge{background:rgba(245,166,35,0.15);border:1px solid rgba(245,166,35,0.3);
-  border-radius:100px;padding:3px 10px;font-size:0.7rem;color:var(--amber);font-weight:600;white-space:nowrap;}
-.mc-badge.gr{background:rgba(31,107,53,0.15);border-color:rgba(31,107,53,0.3);color:#6bcf85;}
-.mc-meta{display:flex;flex-wrap:wrap;gap:0.5rem;}
-.mc-chip{font-size:0.75rem;color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.06);
-  border-radius:100px;padding:2px 9px;}
-.mc-chip.pay{color:#6bcf85;}
-.cta-row{margin-top:1.75rem;display:flex;gap:1rem;align-items:center;}
-.btn-ao{color:var(--amber);background:none;border:1px solid rgba(245,166,35,0.4);
-  border-radius:8px;padding:0.65rem 1.4rem;font-family:var(--font-b);font-size:0.88rem;
-  font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.2s;display:inline-block;}
-.btn-ao:hover{background:rgba(245,166,35,0.1);border-color:var(--amber);}
+/* Pathways */
+.pw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.pw{display:flex;flex-direction:column;background:var(--cream);border:1px solid var(--stone);border-radius:22px;
+  padding:1.9rem;text-decoration:none;color:inherit;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;}
+.pw:hover{transform:translateY(-4px);border-color:var(--amber);box-shadow:var(--sh-md);}
+.pw-kind{font-size:0.75rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--green);margin-bottom:0.9rem;}
+.pw h3{font-family:var(--font-d);font-size:1.3rem;line-height:1.2;color:var(--navy);margin-bottom:0.7rem;}
+.pw p{font-size:0.92rem;line-height:1.65;color:var(--slate);flex:1;}
+.pw-meta{display:flex;flex-wrap:wrap;gap:0.4rem;margin:1.2rem 0;}
+.pw-meta span{font-size:0.74rem;padding:0.3rem 0.65rem;border-radius:999px;background:#fff;border:1px solid var(--stone);color:var(--slate);}
+.pw-go{font-weight:700;font-size:0.9rem;color:var(--navy);}
+.pw:hover .pw-go{color:var(--amber-dk);}
 
-/* LEVEL UP */
-.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;}
-.path-card{border-radius:20px;overflow:hidden;border:1px solid var(--stone);background:#fff;
-  transition:all 0.3s;cursor:pointer;text-decoration:none;display:block;}
-.path-card:hover{box-shadow:var(--sh-md);transform:translateY(-4px);}
-.ph{height:120px;display:flex;align-items:flex-end;padding:1.25rem;position:relative;}
-.ph.hc{background:linear-gradient(135deg,#1a3a2a,#2d6b45);}
-.ph.tc{background:linear-gradient(135deg,#1a2a4a,#243d70);}
-.ph.tr{background:linear-gradient(135deg,#3a1a0f,#7a3020);}
-.ph.en{background:linear-gradient(135deg,#1a3a10,#3d7020);}
-.ph.lg{background:linear-gradient(135deg,#2a1a3a,#5a3070);}
-.ph.fn{background:linear-gradient(135deg,#1a2a3a,#2d4a60);}
-.ph-icon{position:absolute;top:1rem;right:1rem;opacity:0.6;}
-.ph-title{font-family:var(--font-d);font-size:1.1rem;color:#fff;font-weight:700;position:relative;z-index:1;}
-.pb{padding:1.25rem 1.5rem;}
-.pb-stat{font-size:0.78rem;color:var(--slate-lt);margin-bottom:0.75rem;}
-.pb-stat strong{color:var(--navy);font-weight:600;}
-.pb-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
-.pb-tag{background:var(--cream);border:1px solid var(--stone);border-radius:100px;padding:2px 9px;font-size:0.73rem;color:var(--slate);}
-.pb-arrow{display:flex;align-items:center;justify-content:space-between;
-  margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--stone);
-  font-size:0.8rem;font-weight:600;color:var(--navy);}
-.pb-arrow::after{content:'→';}
+/* Jobs */
+.jobs{background:var(--navy);color:#fff;}
+.jobs .h2{color:#fff;}
+.jobs .h2 em{color:var(--amber);}
+.jobs .lede{color:rgba(255,255,255,0.65);}
+.jobs-in{display:grid;grid-template-columns:0.9fr 1.1fr;gap:clamp(2.5rem,5vw,4.5rem);align-items:center;}
+.job-list{display:grid;gap:0.75rem;}
+.job{display:block;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;
+  padding:1.1rem 1.25rem;text-decoration:none;color:#fff;transition:background .2s,border-color .2s,transform .2s var(--ease);}
+.job:hover{background:rgba(255,255,255,0.08);border-color:rgba(245,166,35,0.5);transform:translateX(4px);}
+.job-t{font-weight:600;font-size:0.98rem;line-height:1.35;}
+.job-e{font-size:0.84rem;color:rgba(255,255,255,0.55);margin-top:0.2rem;}
+.job-m{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.7rem;}
+.job-m span{font-size:0.74rem;padding:0.22rem 0.6rem;border-radius:999px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.75);}
+.job-m span.hl{background:rgba(95,214,138,0.15);color:#7fe0a2;}
+.jobs-ctas{display:flex;gap:0.85rem;flex-wrap:wrap;margin-top:2rem;}
 
-/* AI BANNER */
-.ai-wrap{padding:0 5vw;margin-bottom:-3rem;}
-.ai-box{background:linear-gradient(135deg,var(--navy) 0%,#243055 100%);
-  border-radius:24px;padding:3.5rem 4rem;display:grid;grid-template-columns:1fr 1fr;
-  gap:4rem;align-items:center;position:relative;overflow:hidden;}
-.ai-box::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;
-  border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,0.12),transparent 70%);}
-.ai-pill{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(245,166,35,0.15);
-  border:1px solid rgba(245,166,35,0.25);border-radius:100px;padding:0.3rem 0.9rem;
-  font-size:0.75rem;font-weight:600;color:var(--amber);letter-spacing:0.05em;
-  text-transform:uppercase;margin-bottom:1.25rem;}
-.ai-h2{font-family:var(--font-d);font-size:2.2rem;color:#fff;font-weight:900;
-  line-height:1.1;margin-bottom:1rem;}
-.ai-h2 em{color:var(--amber);font-style:italic;}
-.ai-p{color:rgba(255,255,255,0.5);font-weight:300;line-height:1.75;margin-bottom:2rem;}
-.ai-feats{display:flex;flex-direction:column;gap:1rem;}
-.ai-feat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
-  border-radius:12px;padding:1rem 1.25rem;display:flex;align-items:flex-start;gap:1rem;}
-.af-icon{font-size:1.25rem;flex-shrink:0;margin-top:2px;}
-.af-title{font-size:0.88rem;font-weight:600;color:#fff;margin-bottom:3px;}
-.af-desc{font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.5;}
+/* AI bento */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.bx{border-radius:22px;padding:2rem;border:1px solid var(--stone);background:#fff;}
+.bx.big{grid-column:span 2;background:var(--navy);color:#fff;border-color:var(--navy);}
+.bx.big h3{color:#fff;}
+.bx.big p{color:rgba(255,255,255,0.7);}
+.bx.warm{background:var(--amber-lt);border-color:#f3dcae;}
+.bx-k{font-family:var(--font-m);font-size:0.74rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--amber-txt);margin-bottom:0.9rem;}
+.bx.big .bx-k{color:var(--amber);}
+.bx h3{font-family:var(--font-d);font-size:1.3rem;color:var(--navy);margin-bottom:0.6rem;line-height:1.25;}
+.bx p{font-size:0.94rem;line-height:1.7;color:var(--slate);}
+.bx a{color:inherit;font-weight:700;}
 
-/* EMPLOYER */
-.emp-sec{background:var(--stone);padding:5rem 0;}
-.emp-inner{max-width:1280px;margin:0 auto;padding:0 5vw;
-  display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:center;}
-.emp-feats{display:flex;flex-direction:column;gap:1.25rem;margin-top:2.5rem;}
-.ef{display:flex;align-items:flex-start;gap:1rem;}
-.ef-icon{width:40px;height:40px;border-radius:10px;background:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
-  flex-shrink:0;box-shadow:var(--sh-sm);}
-.ef-title{font-weight:600;color:var(--navy);font-size:0.92rem;margin-bottom:3px;}
-.ef-desc{font-size:0.85rem;color:var(--slate);font-weight:300;line-height:1.6;}
-.emp-box{background:#fff;border-radius:20px;padding:2.5rem;
-  box-shadow:var(--sh-md);border:1px solid var(--stone-dk);}
-.emp-box h3{font-family:var(--font-d);font-size:1.5rem;color:var(--navy);font-weight:700;margin-bottom:0.75rem;}
-.emp-box p{font-size:0.88rem;color:var(--slate);font-weight:300;line-height:1.7;margin-bottom:1.25rem;}
-.emp-launch-badge{display:inline-flex;align-items:center;gap:0.4rem;
-  background:rgba(45,122,58,0.1);border:1px solid rgba(45,122,58,0.3);border-radius:100px;
-  padding:0.25rem 0.85rem;font-size:0.72rem;font-weight:600;color:var(--green);
-  letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.1rem;}
-.emp-list{list-style:none;padding:0;margin:0 0 1.5rem;}
-.emp-list li{display:flex;align-items:center;gap:0.6rem;
-  font-size:0.88rem;color:var(--navy);font-weight:500;padding:0.4rem 0;line-height:1.45;}
-.emp-list svg{width:16px;height:16px;color:var(--green);flex-shrink:0;}
-.emp-index-teaser{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--stone);}
-.emp-index-eyebrow{font-family:var(--font-m);font-size:0.7rem;font-weight:500;
-  color:var(--terra);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem;}
-.emp-index-title{font-family:var(--font-d);font-size:1.15rem;font-weight:700;
-  color:var(--navy);margin-bottom:0.5rem;}
-.emp-index-teaser p{font-size:0.82rem;color:var(--slate);font-weight:300;line-height:1.65;
-  margin-bottom:0.85rem;}
-.emp-index-link{font-size:0.85rem;font-weight:600;color:var(--amber-txt);
-  text-decoration:none;border-bottom:1px solid rgba(245,166,35,0.4);padding-bottom:1px;}
-.emp-index-link:hover{border-bottom-color:var(--amber);}
+/* Founder */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:center;
+  background:#fff;border:1px solid var(--stone);border-radius:28px;padding:clamp(1.8rem,4vw,3rem);}
+.founder img{width:132px;height:132px;border-radius:24px;object-fit:cover;}
+.founder blockquote{font-family:var(--font-d);font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.4;color:var(--navy);
+  margin:0 0 1rem;text-wrap:pretty;}
+.founder cite{font-style:normal;font-size:0.9rem;color:var(--slate);}
+.founder cite a{color:var(--navy);font-weight:700;}
 
-/* TESTIMONIALS */
-.testi-sec{background:#fff;padding:5rem 0;}
-.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
-.testi-card{background:var(--cream);border:1px solid var(--stone);border-radius:20px;padding:2rem;}
+/* Partners / employers */
+.partner{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.pc{border-radius:22px;padding:2.2rem;border:1px solid var(--stone);background:var(--cream);}
+.pc.dark{background:var(--navy);border-color:var(--navy);color:#fff;}
+.pc h3{font-family:var(--font-d);font-size:1.45rem;color:var(--navy);margin-bottom:0.7rem;line-height:1.2;}
+.pc.dark h3{color:#fff;}
+.pc p{font-size:0.95rem;line-height:1.7;color:var(--slate);margin-bottom:1.1rem;}
+.pc.dark p{color:rgba(255,255,255,0.7);}
+.pc ul{list-style:none;padding:0;margin:0 0 1.6rem;display:grid;gap:0.5rem;}
+.pc li{font-size:0.92rem;color:var(--slate);padding-left:1.4rem;position:relative;}
+.pc.dark li{color:rgba(255,255,255,0.8);}
+.pc li::before{content:'';position:absolute;left:0;top:0.55em;width:8px;height:8px;border-radius:2px;background:var(--amber);}
+
+/* Social proof (hidden until real quotes exist) */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem;}
+.testi-card{background:var(--cream);border:1px solid var(--stone);border-radius:22px;padding:2rem;}
 .testi-stars{color:var(--amber);font-size:0.75rem;margin-bottom:1rem;}
-.testi-q{font-family:var(--font-d);font-size:1.05rem;color:var(--navy);
-  font-style:italic;line-height:1.65;margin-bottom:1.5rem;}
+.testi-q{font-family:var(--font-d);font-size:1.05rem;color:var(--navy);line-height:1.55;margin-bottom:1.3rem;}
 .testi-auth{display:flex;align-items:center;gap:0.75rem;}
-.testi-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;
-  justify-content:center;font-family:var(--font-d);font-size:0.9rem;font-weight:700;
-  color:#fff;flex-shrink:0;}
+.testi-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;}
 .testi-name{font-size:0.88rem;font-weight:600;color:var(--navy);}
 .testi-det{font-size:0.78rem;color:var(--slate);}
-.testi-head{display:flex;align-items:flex-end;justify-content:space-between;
-  flex-wrap:wrap;gap:1.5rem;margin-bottom:1rem;}
-.logo-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-  gap:1rem;align-items:center;margin-top:3rem;padding-top:2.5rem;
-  border-top:1px solid var(--stone-dk);}
-.logo-wall-head{font-family:var(--font-b);font-size:0.78rem;font-weight:600;
-  color:var(--slate);letter-spacing:0.08em;text-transform:uppercase;
-  grid-column:1/-1;margin-bottom:0.25rem;}
-.logo-item{display:flex;align-items:center;justify-content:center;
-  padding:1rem;border-radius:12px;background:var(--cream);
-  border:1px solid var(--stone);min-height:72px;transition:all 0.2s;}
-.logo-item:hover{border-color:var(--amber);background:var(--amber-lt);}
-.logo-item img{max-width:100%;max-height:40px;filter:grayscale(1) opacity(0.75);
-  transition:filter 0.2s;}
-.logo-item:hover img{filter:grayscale(0) opacity(1);}
-.logo-item-name{font-family:var(--font-d);font-weight:700;font-size:0.95rem;
-  color:var(--navy);}
-.logo-case{grid-column:1/-1;margin-top:1rem;font-size:0.9rem;color:var(--slate);
-  font-style:italic;line-height:1.6;text-align:center;}
+.logo-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-top:3rem;}
+.logo-wall-head{grid-column:1/-1;font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--slate);}
+.logo-item{display:flex;align-items:center;justify-content:center;min-height:72px;padding:1rem;border:1px solid var(--stone);border-radius:14px;background:#fff;}
+.logo-item img{max-width:100%;max-height:40px;filter:grayscale(1) opacity(0.75);}
+.logo-item-name{font-family:var(--font-d);font-weight:700;color:var(--navy);}
+.logo-case{grid-column:1/-1;margin-top:1rem;font-size:0.9rem;color:var(--slate);font-style:italic;}
 
-/* NEWSLETTER */
-.nl-sec{background:var(--navy);padding:5rem 0;}
-.nl-inner{max-width:640px;margin:0 auto;text-align:center;padding:0 5vw;}
-.nl-h2{font-family:var(--font-d);font-size:2.2rem;color:#fff;font-weight:900;margin-bottom:0.75rem;}
-.nl-p{color:rgba(255,255,255,0.5);margin-bottom:2rem;font-weight:300;}
-.nl-form{display:flex;gap:0.5rem;}
-.nl-form input{flex:1;padding:0.9rem 1.1rem;background:rgba(255,255,255,0.07);
-  border:1px solid rgba(255,255,255,0.12);border-radius:10px;font-family:var(--font-b);
-  font-size:0.92rem;color:#fff;outline:none;transition:border-color 0.2s;}
-.nl-form input::placeholder{color:rgba(255,255,255,0.3);}
-.nl-form input:focus{border-color:var(--amber);}
-.nl-note{font-size:0.78rem;color:rgba(255,255,255,0.3);margin-top:0.75rem;}
+/* Closing CTA */
+.final{background:var(--navy);color:#fff;text-align:center;position:relative;overflow:hidden;}
+.final::before{content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);width:900px;height:500px;
+  background:radial-gradient(ellipse at top,rgba(245,166,35,0.18),transparent 65%);pointer-events:none;}
+.final .wrap{position:relative;}
+.final .h2{color:#fff;margin-left:auto;margin-right:auto;max-width:18ch;}
+.final .h2 em{color:var(--amber);}
+.final .lede{color:rgba(255,255,255,0.7);margin:0 auto 2.2rem;}
+.final .hero-ctas{justify-content:center;}
 
-/* REVEAL */
-/* RESPONSIVE */
-@media(max-width:1200px){
-  .hero-content{grid-template-columns:1fr;}
-  .find-inner{grid-template-columns:1fr;}
-  .paths,.pw-grid{grid-template-columns:repeat(2,1fr);}
-  .emp-inner{grid-template-columns:1fr;}
-  .testi-grid{grid-template-columns:1fr 1fr;}
-  .ai-box{grid-template-columns:1fr;}
-}
 @media(max-width:960px){
-  .how-grid,.paths,.testi-grid,.pw-grid{grid-template-columns:1fr;}
-  .nl-form{flex-direction:column;}
-  .ai-box{padding:2.5rem 2rem;}
-  .ai-wrap{margin:0;}
+  .hero-in,.jobs-in{grid-template-columns:1fr;}
+  .steps,.pw-grid,.testi-grid{grid-template-columns:1fr;}
+  .bento{grid-template-columns:1fr;}
+  .bx.big{grid-column:auto;}
+  .partner{grid-template-columns:1fr;}
 }
 @media(max-width:640px){
-  .ai-box{padding:2rem 1.25rem;border-radius:16px;}
-  .ai-wrap{padding:0 4vw;}
+  .live-in{grid-template-columns:1fr;}
+  .live-cell+.live-cell{border-left:none;border-top:1px solid rgba(255,255,255,0.1);}
+  .founder{grid-template-columns:1fr;text-align:left;}
+  .founder img{width:96px;height:96px;}
+  .btn-lg{width:100%;justify-content:center;}
 }
-.how-icon svg{width:28px;height:28px;display:block;color:var(--navy);}
-.af-icon svg{width:22px;height:22px;display:block;color:var(--amber);}
-.stat-icon svg{width:22px;height:22px;display:block;color:var(--navy);}
-.ph-icon svg{width:28px;height:28px;display:block;color:#fff;}
-.ai-pill svg{width:14px;height:14px;display:inline-block;vertical-align:-2px;}
-.ef-icon svg{width:20px;height:20px;display:block;color:var(--navy);}
-.po-name svg{width:14px;height:14px;display:inline-block;vertical-align:-2px;color:var(--amber);margin-right:4px;}
 </style>
 </head>
 <body data-nav="marketing">
@@ -341,214 +223,200 @@ const db=createClient(SUPABASE_URL,SUPABASE_ANON);
 </script>
 
 <main id="main">
+
+<!-- HERO -->
 <section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-content">
+  <div class="hero-in">
     <div>
-      <div class="hero-eyebrow"><div class="hero-dot"></div>The adaptation platform</div>
-      <h1 class="hero-h1">
-        <span class="line"><span>A real plan for the</span></span>
-        <span class="line"><span><em>next version</em></span></span>
-        <span class="line"><span>of your career.</span></span>
-      </h1>
-      <p class="hero-sub">We coach you to use AI so you become the candidate employers want — and place you when you're ready. Built for displaced and pivoting knowledge workers, not the algorithm. Free to start.</p>
+      <div class="chip"><i></i>Free while it's early &middot; no fees, no upsell</div>
+      <h1>A real plan for the <em>next version</em> of your career.</h1>
+      <p class="hero-sub">Upload your resume and get a coach's read in about a minute: what's strong, what's going stale, and the one AI skill worth learning next. Then pick a named target role and see real openings scored against it.</p>
       <div class="hero-ctas">
-        <a href="/resume.html" class="btn-hero-primary">Start your adaptation plan →</a>
-        <a href="/pathways/" class="btn-hero-secondary">See the pathways</a>
+        <a href="/resume.html" class="btn-lg pri" onclick="if(window.posthog)window.posthog.capture('CTA: hero-start-read');">Get my resume read &rarr;</a>
+        <a href="/pathways/" class="btn-lg sec">See the pathways</a>
       </div>
-      <!-- Trust line rewritten 2026-08-02. Rationale in git history and
-           docs/market-readiness-audit-2026-08-02.md — kept out of the markup
-           because this file is served verbatim to every visitor. -->
-      <p class="hero-trust">Built and run by <a href="/about.html">Justin Flowers</a> — a practitioner who's lived this, not a recruiter reselling your data. Free while it's early: no fees, no upsell, no resume black hole.</p>
+      <p class="hero-note">Built for mid-career people whose work is shifting under them. Run by <a href="/about.html">Justin Flowers</a>, not a recruiter reselling your data.</p>
     </div>
-    <div class="hero-right">
-      <div class="stat-card"><div class="stat-icon a"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div><div><div class="stat-num" id="s-jobs">—</div><div class="stat-lbl">Live opportunities</div></div><div class="stat-badge">↑ Live</div></div>
-      <div class="stat-card"><div class="stat-icon g"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></div><div><div class="stat-num" id="s-entry">—</div><div class="stat-lbl">Entry-friendly roles</div></div></div>
-      <div class="stat-card"><div class="stat-icon t"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2"/><path d="M21.5 13 19 7c-.7-1.3-1.5-2-3-2"/></svg></div><div><div class="stat-num" id="s-senior">—</div><div class="stat-lbl">50+ ready roles</div></div></div>
-      <div class="stat-card"><div class="stat-icon m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><div class="stat-num" id="s-emp">—</div><div class="stat-lbl">Verified employers</div></div></div>
+    <aside class="read-card" aria-label="Example of a resume read">
+      <div class="rc-top"><span class="rc-label">Example read</span><span class="rc-tag">Coach brief</span></div>
+      <div class="rc-role">Federal Program Analyst</div>
+      <div class="rc-from">Coming from 9 years in operations coordination</div>
+      <div class="rc-row"><div class="rc-dot g">+</div><div><div class="rc-k">What's strong</div><div class="rc-v">Budget tracking and vendor reporting map straight onto GS-9 program duties.</div></div></div>
+      <div class="rc-row"><div class="rc-dot t">!</div><div><div class="rc-k">What's going stale</div><div class="rc-v">Manual status reports. Say how you'd automate them, or reviewers will assume you can't.</div></div></div>
+      <div class="rc-row"><div class="rc-dot a">&rarr;</div><div><div class="rc-k">Learn next</div><div class="rc-v">Using an AI assistant to draft and check program summaries against source data.</div></div></div>
+      <div class="rc-foot">Illustration only. Your read is written from your own resume.</div>
+    </aside>
+  </div>
+  <div class="live" id="live-strip">
+    <div class="live-in">
+      <div class="live-cell"><div class="live-n" id="s-jobs">&mdash;</div><div class="live-l">open roles on the board today</div></div>
+      <div class="live-cell"><div class="live-n" id="s-entry">&mdash;</div><div class="live-l">open to career changers</div></div>
+      <div class="live-cell"><div class="live-n">Daily</div><div class="live-l">refreshed from USAJobs.gov every morning</div></div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="container">
-    <div class="rv">
-      <div class="eye">How adaptation works</div>
-      <h2 class="h2">Three steps from <em>disrupted</em><br/>to your next role.</h2>
-      <p class="sub">Not a course. Not a job board. A structured path from where you are to where the work is going — with a coach reading along the way.</p>
+<!-- HOW IT WORKS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="eye">How it works</div>
+        <h2 class="h2">Three steps from <em>disrupted</em> to your next role.</h2>
+        <p class="lede">Not a course catalog and not another job board. A short, structured path from where you are to where the work is going.</p>
+      </div>
     </div>
-    <div class="how-grid">
-      <div class="how-card rv d1" data-n="01">
-        <div class="how-step">Step 01 — Assess</div>
-        <div class="how-icon hi-a"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></div>
-        <h3 class="how-h3">Upload your resume</h3>
-        <p class="how-p">Drop in your resume. We read it like a coach would — naming what's strong, what's stale, and where the work is shifting underneath you. You get a clear read in about a minute.</p>
-      </div>
-      <div class="how-card rv d2" data-n="02">
-        <div class="how-step">Step 02 — Plan</div>
-        <div class="how-icon hi-t"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div>
-        <h3 class="how-h3">Pick your pathway</h3>
-        <p class="how-p">A named target role — not "skills employers love." For each match we surface what to tailor on your resume, the single most-leveraged AI skill to learn next, and how to apply with the right angle for that role.</p>
-      </div>
-      <div class="how-card rv d3" data-n="03">
-        <div class="how-step">Step 03 — Move</div>
-        <div class="how-icon hi-g"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></div>
-        <h3 class="how-h3">Apply, learn, repeat</h3>
-        <!-- Copy updated 2026-08-02; see git history. Only claims backed by a
-             live system belong in this block. -->
-        <p class="how-p">Real listings from verified employers and curated federal roles. You apply, you learn — and a Friday digest brings fresh matches scored against your pathway, each with its own coach brief.</p>
-      </div>
+    <div class="steps">
+      <div class="step rv"><span class="step-n">01 &middot; Assess</span><h3>Upload your resume</h3><p>We read it the way a coach would and name what's strong, what's dated, and where AI is changing the work underneath you.</p></div>
+      <div class="step rv d1"><span class="step-n">02 &middot; Plan</span><h3>Pick a named role</h3><p>Choose a real destination, not "skills employers love." For each match you see what to tailor, what to learn next, and how to pitch it.</p></div>
+      <div class="step rv d2"><span class="step-n">03 &middot; Move</span><h3>Apply with an angle</h3><p>Browse live federal openings, apply with your coach brief in hand, and get a Friday digest of new roles scored against your pathway.</p></div>
     </div>
   </div>
 </section>
 
-<section class="pw-sec">
-  <div class="container">
-    <div class="rv" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
+<!-- PATHWAYS -->
+<section class="sec alt">
+  <div class="wrap">
+    <div class="sec-head rv">
       <div>
         <div class="eye">Pathways</div>
-        <h2 class="h2">Named target roles,<br/><em>not "skills employers love."</em></h2>
-        <p class="sub">Each pathway is anchored to a real role with measurable hiring signal. You don't pick from a course catalog — you pick a destination, and we coach you toward it.</p>
+        <h2 class="h2">Named target roles, with the <em>weeks and costs</em> spelled out.</h2>
+        <p class="lede">Each pathway is tied to a role that is hiring now. You pick the destination, and the plan works backward from it.</p>
       </div>
-      <a href="/pathways/" class="btn-amber" style="margin-bottom:1rem;">See all pathways →</a>
+      <a href="/pathways/" class="link-arrow">All pathways &rarr;</a>
     </div>
     <div class="pw-grid">
-      <a href="/pathways/ai-augmented-operations-analyst.html" class="pw-card rv">
-        <div class="pw-tag">● Open · self-paced</div>
-        <h3 class="pw-h3">AI-Augmented Operations Analyst</h3>
-        <p class="pw-from">If you're coming from <strong>ops, project management, business analysis, or program coordination</strong> — and you've watched AI reshape the bottom half of your workload.</p>
+      <a href="/pathways/federal-program-analyst.html" class="pw rv">
+        <div class="pw-kind">Open &middot; self-paced</div>
+        <h3>Federal Program Analyst</h3>
+        <p>For people coming from admin, coordination, or generalist private-sector work who want a steadier employer with set pay bands.</p>
+        <div class="pw-meta"><span>GS-7 to GS-13</span><span>Career-change fit</span><span>~16 weeks</span></div>
+        <span class="pw-go">Read the pathway &rarr;</span>
+      </a>
+      <a href="/pathways/ai-augmented-operations-analyst.html" class="pw rv d1">
+        <div class="pw-kind">Open &middot; self-paced</div>
+        <h3>AI-Augmented Operations Analyst</h3>
+        <p>For ops, project, and business-analysis people who have watched AI take over the routine half of their week.</p>
         <div class="pw-meta"><span>Federal + private</span><span>Mid-career fit</span><span>~12 weeks</span></div>
-        <div class="pw-foot">Read the pathway</div>
+        <span class="pw-go">Read the pathway &rarr;</span>
       </a>
-      <a href="/pathways/federal-program-analyst.html" class="pw-card rv d1">
-        <div class="pw-tag">● Open · self-paced</div>
-        <h3 class="pw-h3">Federal Program Analyst</h3>
-        <p class="pw-from">If you're coming from <strong>admin, coordination, or generalist private-sector work</strong> and want a slower, more durable employer with structured pay bands.</p>
-        <div class="pw-meta"><span>Federal (GS-7 to GS-13)</span><span>Career-change fit</span><span>~16 weeks</span></div>
-        <div class="pw-foot">Read the pathway</div>
-      </a>
-      <a href="/pathways/ai-augmented-project-coordinator.html" class="pw-card rv d2">
-        <div class="pw-tag">● Open · self-paced</div>
-        <h3 class="pw-h3">AI-Augmented Project Coordinator</h3>
-        <p class="pw-from">If you're coming from <strong>PM, scrum-master, or coordination roles</strong> at smaller orgs — and want to lead with AI-fluency rather than be replaced by it.</p>
-        <div class="pw-meta"><span>Private sector</span><span>Lateral pivot fit</span><span>~10 weeks</span></div>
-        <div class="pw-foot">Read the pathway</div>
+      <a href="/pathways/ai-augmented-project-coordinator.html" class="pw rv d2">
+        <div class="pw-kind">Open &middot; self-paced</div>
+        <h3>AI-Augmented Project Coordinator</h3>
+        <p>For PM, scrum, and coordination roles at smaller orgs who want to lead with AI fluency instead of being replaced by it.</p>
+        <div class="pw-meta"><span>Private sector</span><span>Lateral pivot</span><span>~10 weeks</span></div>
+        <span class="pw-go">Read the pathway &rarr;</span>
       </a>
     </div>
   </div>
 </section>
 
-<div class="find-wrap">
-  <div class="find-inner">
+<!-- LIVE JOBS -->
+<section class="sec jobs">
+  <div class="wrap jobs-in">
     <div class="rv">
-      <div class="eye" style="color:var(--amber)"><span style="background:var(--amber);width:24px;height:2px;display:inline-block;margin-right:0.5rem;"></span>Find Work</div>
-      <h2 class="h2" style="color:#fff">Real jobs.<br/><em style="color:var(--amber)">Right now.</em></h2>
-      <p class="sub" style="color:rgba(255,255,255,0.5)">Jobs from employers who are actively hiring today — not scraped from six months ago. Every listing is reviewed. Every employer is contactable.</p>
-      <div class="cta-row">
-        <a href="jobs.html" class="btn-amber">Browse All Jobs →</a>
-        <a href="jobs.html" class="btn-ao">Entry Level Only</a>
+      <div class="eye" style="color:var(--amber)">Live openings</div>
+      <h2 class="h2">Real federal roles, <em>refreshed every morning.</em></h2>
+      <p class="lede">Pulled daily from USAJobs.gov and filtered for roles a career changer can realistically land. Closed postings drop off on their own, so you are not chasing ghosts.</p>
+      <div class="jobs-ctas">
+        <a href="jobs.html" class="btn-lg pri">Browse open roles &rarr;</a>
+        <a href="/resume.html" class="btn-lg sec">Score them against my resume</a>
       </div>
     </div>
-    <div id="feat-jobs" class="rv d1"></div>
+    <div class="job-list rv d1" id="feat-jobs" aria-live="polite"></div>
   </div>
-</div>
+</section>
 
-<section>
-  <div class="container">
-    <div class="rv" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
+<!-- WHERE AI FITS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
       <div>
-        <div class="eye">Level Up</div>
-        <h2 class="h2">Invest in skills employers<br/><em>actually pay for.</em></h2>
-        <p class="sub">Curated learning paths matched to in-demand jobs. Free resources, affordable certs, and apprenticeship pipelines built for career changers.</p>
+        <div class="eye">Where AI fits</div>
+        <h2 class="h2">AI does the reading. <em>A person sets the bar.</em></h2>
+        <p class="lede">Every read and brief is written by AI to sound like a coach on your side, with the reasoning shown instead of a black-box score. Here is what it does for you today.</p>
       </div>
-      <a href="learn.html" class="btn-amber" style="margin-bottom:1rem;">All Learning Paths →</a>
     </div>
-    <div class="paths">
-      <a href="learn.html" class="path-card rv"><div class="ph hc"><span class="ph-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.5.5 0 0 1-.96 0L9.24 3.18a.5.5 0 0 0-.96 0l-2.35 8.36A2 2 0 0 1 4 13H2"/></svg></span><div class="ph-title">Healthcare & Wellness</div></div><div class="pb"><div class="pb-tags"><span class="pb-tag">CNA</span><span class="pb-tag">Medical Assistant</span><span class="pb-tag">Phlebotomy</span></div><div class="pb-arrow">Start Learning</div></div></a>
-      <a href="learn.html" class="path-card rv d1"><div class="ph tc"><span class="ph-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg></span><div class="ph-title">Technology & IT</div></div><div class="pb"><div class="pb-tags"><span class="pb-tag">CompTIA A+</span><span class="pb-tag">Help Desk</span><span class="pb-tag">Cybersecurity</span></div><div class="pb-arrow">Start Learning</div></div></a>
-      <a href="learn.html" class="path-card rv d2"><div class="ph tr"><span class="ph-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><div class="ph-title">Skilled Trades</div></div><div class="pb"><div class="pb-tags"><span class="pb-tag">OSHA 10</span><span class="pb-tag">Electrical</span><span class="pb-tag">Plumbing</span></div><div class="pb-arrow">Start Learning</div></div></a>
-      <a href="learn.html" class="path-card rv"><div class="ph en"><span class="ph-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19.2 2.96c.84 1.96 1.79 4.94 1.79 7.34a8 8 0 0 1-7.99 7.7"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></span><div class="ph-title">Green Energy & Climate</div></div><div class="pb"><div class="pb-tags"><span class="pb-tag">Solar Install</span><span class="pb-tag">NABCEP</span><span class="pb-tag">Energy Audit</span></div><div class="pb-arrow">Start Learning</div></div></a>
-      <a href="learn.html" class="path-card rv d1"><div class="ph lg"><span class="ph-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg></span><div class="ph-title">Logistics & Supply Chain</div></div><div class="pb"><div class="pb-tags"><span class="pb-tag">Forklift Cert</span><span class="pb-tag">WMS</span><span class="pb-tag">CDL</span></div><div class="pb-arrow">Start Learning</div></div></a>
-      <a href="learn.html" class="path-card rv d2"><div class="ph fn"><span class="ph-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span><div class="ph-title">Finance & Accounting</div></div><div class="pb"><div class="pb-tags"><span class="pb-tag">Bookkeeping</span><span class="pb-tag">QuickBooks</span><span class="pb-tag">Payroll</span></div><div class="pb-arrow">Start Learning</div></div></a>
+    <div class="bento">
+      <div class="bx big rv"><div class="bx-k">Resume read</div><h3>A plain-English read of your resume in about a minute.</h3><p>What to keep, what to cut, and the gap between your experience and the role you want, written like feedback from someone on your side. <a href="/resume.html">Try it with your resume &rarr;</a></p></div>
+      <div class="bx warm rv d1"><div class="bx-k">Match briefs</div><h3>A short brief for every match.</h3><p>How to tailor for that posting, the skill to learn next, and the angle to apply with.</p></div>
+      <div class="bx rv"><div class="bx-k">Friday digest</div><h3>New matches, once a week.</h3><p>Fresh roles scored against your pathway, sent when you are signed up. Nothing on other days.</p></div>
+      <div class="bx rv d1"><div class="bx-k">Market intelligence</div><h3>What is shifting, in one daily feed.</h3><p>Hiring and AI news filtered for people in transition. <a href="feed.html">Read today's feed &rarr;</a></p></div>
+      <div class="bx rv d2"><div class="bx-k">Your data</div><h3>Private by default.</h3><p>Your resume is used to coach you, never sold or shared. <a href="privacy.html">Read the privacy policy &rarr;</a></p></div>
     </div>
   </div>
 </section>
 
-<div class="ai-wrap rv">
-  <div class="ai-box">
-    <div>
-      <div class="ai-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg> AI-Powered Coaching</div>
-      <h2 class="ai-h2">Your personal <em>career strategist,</em> available 24/7.</h2>
-      <p class="ai-p">Not a chatbot. A real coaching framework powered by AI — built to identify skill gaps, map a career path, and help you navigate the market with a plan rather than hope.</p>
-      <a href="learn.html" class="btn-amber">Start Your Career Plan →</a>
-    </div>
-    <div class="ai-feats">
-      <div class="ai-feat"><div class="af-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div><div class="af-title">Skills Gap Analysis</div><div class="af-desc">See exactly what's between you and your target role — and how to close it in 90 days.</div></div></div>
-      <div class="ai-feat"><div class="af-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></div><div><div class="af-title">Custom Career Roadmap</div><div class="af-desc">A personalized plan with milestones, training resources, and job targets — not generic advice.</div></div></div>
-      <div class="ai-feat"><div class="af-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div><div><div class="af-title">Resume & Interview Prep</div><div class="af-desc">Tailored review and mock coaching built around your specific target jobs.</div></div></div>
-      <div class="ai-feat"><div class="af-icon"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div><div><div class="af-title">Labor Market Intelligence</div><div class="af-desc">Real-time salary data, hiring trends, and in-demand skills for your region.</div></div></div>
-    </div>
-  </div>
-</div>
-
-<section class="emp-sec" id="employers">
-  <div class="emp-inner">
+<!-- SOCIAL PROOF (shows itself once real quotes are added) -->
+<section class="sec alt" id="social-proof" hidden>
+  <div class="wrap">
     <div class="rv">
-      <div class="eye">For Employers</div>
-      <h2 class="h2">Hire workers who are<br/><em>ready to commit.</em></h2>
-      <p class="sub">Our candidates are motivated, vetted, and serious. Career changers, not passive scrollers. That's a different quality of hire.</p>
-      <div class="emp-feats">
-        <div class="ef"><div class="ef-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div><div class="ef-title">Targeted candidate quality</div><div class="ef-desc">Every applicant actively sought a career change — not just clicked "easy apply."</div></div></div>
-        <div class="ef"><div class="ef-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><div class="ef-title">Verified employer badge</div><div class="ef-desc">Builds candidate trust with workers who've been burned by ghost listings before.</div></div></div>
-        <div class="ef"><div class="ef-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16V8"/><path d="M11 16v-6"/><path d="M15 16v-3"/><path d="M19 16V5"/></svg></div><div><div class="ef-title">Real analytics dashboard</div><div class="ef-desc">See views, applications, and quality signals — not just "your listing is live."</div></div></div>
-        <div class="ef"><div class="ef-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12 2 22"/><path d="M14 4 8.5 12.5l-3-1.5L13 5z"/><path d="M14.7 5.3a1 1 0 0 0 0 1.4l3.6 3.6a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4l-3.6-3.6a1 1 0 0 0-1.4 0z"/></svg></div><div><div class="ef-title">Free during launch quarter</div><div class="ef-desc">No listing fees, no subscription. Direct support from the founder while we build market credibility.</div></div></div>
-      </div>
-    </div>
-    <div class="emp-box rv d1">
-      <div class="emp-launch-badge">Launch quarter · free</div>
-      <h3>List a role free while we build market credibility</h3>
-      <p>We're not charging for listings during our launch quarter. Email Justin directly with the role you're hiring for and we'll get it live for verified-employer review &mdash; no card, no subscription, no per-application fee.</p>
-      <ul class="emp-list">
-        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No listing fee, no monthly subscription</li>
-        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Verified-employer badge included</li>
-        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Direct response from the founder, not a sales team</li>
-      </ul>
-      <a id="emp-list-cta" href="mailto:employers@workforceforhumans.com?subject=List%20a%20role%20%E2%80%94%20WFH%20launch%20quarter&amp;body=Hi%20Justin%2C%0A%0AWe%27d%20like%20to%20list%20a%20role%20on%20Workforce%20for%20Humans%20during%20your%20launch%20quarter.%0A%0ACompany%3A%0ARole%20title%3A%0ALocation%20%2F%20remote%3A%0AOne-line%20description%3A%0A%0AThanks%2C" class="btn-amber" onclick="if(window.posthog)window.posthog.capture('CTA: employer-list-role-launch');" style="display:block;width:100%;text-align:center;padding:0.95rem;text-decoration:none;font-size:0.95rem;font-weight:700;">List a role free &rarr;</a>
-      <div class="emp-index-teaser">
-        <div class="emp-index-eyebrow">Coming Q3 2026 &middot; enterprise data product</div>
-        <div class="emp-index-title">The Adaptation Index</div>
-        <p>Quarterly workforce intelligence on what displaced knowledge workers are pivoting into &mdash; pathway demand, AI-skill gaps, federal-vs-private movement, all sourced from the seeker journeys WFH coaches every day.</p>
-        <a href="mailto:hello@workforceforhumans.com?subject=Adaptation%20Index%20Q3%202026%20waitlist&amp;body=Hi%20Justin%2C%0A%0APlease%20add%20me%20to%20the%20Adaptation%20Index%20Q3%202026%20waitlist.%0A%0ACompany%3A%0ARole%3A%0AWhat%20I%27d%20use%20it%20for%3A%0A%0AThanks%2C" class="emp-index-link" onclick="if(window.posthog)window.posthog.capture('CTA: adaptation-index-waitlist');">Get on the waitlist &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="testi-sec" id="social-proof" hidden>
-  <div class="container">
-    <div class="testi-head rv">
-      <div>
-        <div class="eye">Early Voices</div>
-        <h2 class="h2">Built with people<br/><em>actually using it.</em></h2>
-      </div>
+      <div class="eye">In their words</div>
+      <h2 class="h2">People who used the plan.</h2>
     </div>
     <div class="testi-grid rv d1" id="testi-grid"></div>
     <div class="logo-wall rv d2" id="logo-wall" hidden></div>
   </div>
 </section>
 
-<section class="nl-sec">
-  <div class="nl-inner">
-    <div class="rv">
-      <!-- Copy updated 2026-08-02; see git history and runbook §8.7. -->
-      <h2 class="nl-h2">Get on<br/>the list.</h2>
-      <p class="nl-p">New pathways, hiring shifts worth knowing about, and the market briefing. No fixed schedule — I send when there's something worth your inbox. For roles matched to your profile, <a href="/resume.html">start the assessment</a> instead; that's what feeds the Friday digest.</p>
-      <form class="nl-form" onsubmit="doSubscribe(event)">
-        <input type="email" id="nl-email" placeholder="your@email.com" required/>
-        <button type="submit" class="btn-amber">Subscribe</button>
-      </form>
-      <p class="nl-note" id="nl-msg">Your information stays private. We never sell or share your data.</p>
+<!-- FOUNDER -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="founder rv">
+      <img src="/assets/founder-justin.jpg" alt="Justin Flowers" loading="lazy" width="132" height="132"/>
+      <div>
+        <blockquote>&ldquo;Big job boards optimize for scale. AI tools optimize for their own metrics. Nobody was optimizing for the person in the middle.&rdquo;</blockquote>
+        <cite>Justin Flowers, founder &middot; <a href="/about.html">Why I built it &rarr;</a></cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS & EMPLOYERS -->
+<section class="sec alt" id="employers">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="eye">Partners &amp; employers</div>
+        <h2 class="h2">Work with people <em>in transition?</em></h2>
+        <p class="lede">Workforce for Humans is free for the people you serve. If it would help your clients, members, or candidates, let's talk.</p>
+      </div>
+    </div>
+    <div class="partner">
+      <div class="pc dark rv">
+        <h3>Workforce and career programs</h3>
+        <p>Share the assessment with the people you support and get a simple way to see who is using it.</p>
+        <ul>
+          <li>Workforce boards and American Job Centers</li>
+          <li>Outplacement and transition teams</li>
+          <li>Veteran and spouse employment programs</li>
+          <li>Community college career services</li>
+        </ul>
+        <a id="partner-cta" href="mailto:hello@workforceforhumans.com?subject=Partnering%20with%20Workforce%20for%20Humans&amp;body=Hi%20Justin%2C%0A%0AOrganization%3A%0AWho%20we%20serve%3A%0AWhat%20we%27re%20hoping%20for%3A%0A%0AThanks%2C" class="btn-lg pri" onclick="if(window.posthog)window.posthog.capture('CTA: partner-inquiry');">Talk to Justin &rarr;</a>
+      </div>
+      <div class="pc rv d1">
+        <h3>Hiring for one of these roles?</h3>
+        <p>If you are hiring program analysts, operations analysts, or project coordinators and value people who are learning to work with AI, I would like to hear what you need.</p>
+        <ul>
+          <li>No listing fees right now</li>
+          <li>Candidates who arrive with a role-specific brief</li>
+          <li>A direct line to the founder</li>
+        </ul>
+        <a id="emp-list-cta" href="mailto:employers@workforceforhumans.com?subject=Hiring%20through%20Workforce%20for%20Humans&amp;body=Hi%20Justin%2C%0A%0ACompany%3A%0ARole%20title%3A%0ALocation%20%2F%20remote%3A%0AOne-line%20description%3A%0A%0AThanks%2C" class="btn-lg dark" onclick="if(window.posthog)window.posthog.capture('CTA: employer-list-role-launch');">Tell me about the role &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="sec final">
+  <div class="wrap rv">
+    <div class="eye" style="color:var(--amber);justify-content:center">Start here</div>
+    <h2 class="h2">Your next role starts with <em>one honest read.</em></h2>
+    <p class="lede">Upload your resume. In about a minute you will know what is working, what is not, and where to aim next. Free and private. You sign in with just your email.</p>
+    <div class="hero-ctas">
+      <a href="/resume.html" class="btn-lg pri" onclick="if(window.posthog)window.posthog.capture('CTA: closing-start-read');">Get my resume read &rarr;</a>
+      <a href="jobs.html" class="btn-lg sec">Browse open roles</a>
     </div>
   </div>
 </section>
@@ -558,22 +426,19 @@ const db=createClient(SUPABASE_URL,SUPABASE_ANON);
 <div id="site-footer"></div>
 
 <script>
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function safeUrl(u){try{const p=new URL(u,window.location.origin);return['http:','https:','mailto:'].includes(p.protocol)?p.href:'#';}catch{return'#';}}
+
 async function loadStats(){
   try{
-    const {data}=await db.from('platform_stats').select('*').single();
-    if(data){
-      count('s-jobs',+data.active_jobs);count('s-entry',+data.entry_level_jobs);
-      count('s-senior',+data.senior_friendly_jobs);count('s-emp',+data.verified_employers);
-      return;
-    }
-    hideStats();
-  }catch{hideStats();}
-}
-function hideStats(){
-  document.querySelectorAll('.hero-right .stat-card').forEach(el=>el.style.display='none');
+    const {data,error}=await db.from('platform_stats').select('active_jobs,entry_level_jobs').single();
+    if(error||!data||!+data.active_jobs)throw error;
+    count('s-jobs',+data.active_jobs);count('s-entry',+data.entry_level_jobs);
+  }catch{const s=document.getElementById('live-strip');if(s)s.hidden=true;}
 }
 function count(id,target){
   const el=document.getElementById(id);if(!el)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=target.toLocaleString();return;}
   let s=0;const step=ts=>{if(!s)s=ts;
     const p=Math.min((ts-s)/1200,1),e=1-Math.pow(1-p,3);
     el.textContent=Math.round(e*target).toLocaleString();
@@ -583,65 +448,25 @@ function count(id,target){
 async function loadFeat(){
   const c=document.getElementById('feat-jobs');
   try{
-    const {data}=await db.from('jobs_full').select('id,title,employer_name,is_featured,is_entry_level_highlighted,is_senior_friendly,employment_type,pay_type,pay_min,pay_max,is_remote,location_city,location_state').order('is_featured',{ascending:false}).order('posted_at',{ascending:false}).limit(4);
-    if(data&&data.length){c.innerHTML=data.map(mkCard).join('');return;}
+    const {data,error}=await db.from('jobs_full').select('id,title,employer_name,is_featured,is_entry_level_highlighted,is_senior_friendly,pay_type,pay_min,pay_max,is_remote,location_city,location_state').order('is_featured',{ascending:false}).order('posted_at',{ascending:false}).limit(4);
+    if(!error&&data&&data.length){c.innerHTML=data.map(mkCard).join('');return;}
   }catch{}
-  c.innerHTML='<a class="mini-card feat" href="jobs.html" style="text-align:center;padding:1.75rem 1.25rem;"><div class="mc-title" style="margin-bottom:0.4rem;">New jobs posted weekly</div><div class="mc-emp">Browse all openings →</div></a>';
+  c.innerHTML='<a class="job" href="jobs.html"><div class="job-t">New federal roles every morning</div><div class="job-e">Browse all openings &rarr;</div></a>';
 }
 function mkCard(j){
-  const p=j.pay_min?(j.pay_type==='hourly'?`$${+j.pay_min}–${+j.pay_max||+j.pay_min}/hr`:`$${Math.round(+j.pay_min/1000)}K/yr`):'';
-  const l=j.is_remote?'Remote':([j.location_city,j.location_state].filter(Boolean).join(', ')||'TBD');
-  const b=j.is_featured?'⭐ Featured':j.is_entry_level_highlighted?'🌱 Entry Level':j.is_senior_friendly?'🔭 50+ Friendly':'';
-  const bc=j.is_entry_level_highlighted||j.is_senior_friendly?'gr':'';
-  return `<a class="mini-card${j.is_featured?' feat':''}" href="jobs.html"><div class="mc-top"><div><div class="mc-title">${j.title}</div><div class="mc-emp">${j.employer_name||''}</div></div>${b?`<span class="mc-badge ${bc}">${b}</span>`:''}</div><div class="mc-meta"><span class="mc-chip">📍 ${l}</span><span class="mc-chip">${(j.employment_type||'').replace('-',' ')}</span>${p?`<span class="mc-chip pay">💰 ${p}</span>`:''}</div></a>`;
+  const pay=j.pay_min?(j.pay_type==='hourly'?`$${+j.pay_min}&ndash;${+j.pay_max||+j.pay_min}/hr`:`$${Math.round(+j.pay_min/1000)}K${j.pay_max?`&ndash;${Math.round(+j.pay_max/1000)}K`:''}/yr`):'';
+  const loc=j.is_remote?'Remote':([j.location_city,j.location_state].filter(Boolean).join(', ')||'Location varies');
+  const tag=j.is_entry_level_highlighted?'Career-change friendly':j.is_senior_friendly?'50+ friendly':'';
+  return `<a class="job" href="jobs.html"><div class="job-t">${esc(j.title)}</div><div class="job-e">${esc(j.employer_name||'')}</div>`
+    +`<div class="job-m"><span>${esc(loc)}</span>${pay?`<span>${pay}</span>`:''}${tag?`<span class="hl">${tag}</span>`:''}</div></a>`;
 }
-// supabase-js RESOLVES with {error} rather than throwing, so a bare `await`
-// inside try/catch can never reach the catch — check `error` explicitly or
-// every failed write reports success. (Fixed 2026-08-02; see git history.)
-async function doSubscribe(e){
-  e.preventDefault();
-  const email=document.getElementById('nl-email').value.trim();
-  const msg=document.getElementById('nl-msg');
-  try{
-    const {error}=await db.from('newsletter_subscribers').upsert({email,is_active:true},{onConflict:'email'});
-    if(error)throw error;
-    msg.textContent='✓ You\'re on the list. We\'ll be in touch.';msg.style.color='#6bcf85';
-    document.getElementById('nl-email').value='';
-  }catch{msg.textContent='That didn\'t go through — please try again.';msg.style.color='';}
-}
-// ─── EMPLOYER FLOW ─────────────────────────────────
-// Launch-quarter shift (PR claude/employer-fees-free-launch, 2026-05-25):
-// the homepage #employers section now routes to mailto links rather than
-// Stripe checkout. The selectPlan() + startCheckout() handlers were removed
-// when their UI (the .pricing / .price-opt block) was replaced by the
-// mailto CTA. PostHog now captures `CTA: employer-list-role-launch` (free
-// posting interest) and `CTA: adaptation-index-waitlist` (enterprise data
-// product interest) inline on the new CTAs.
-//
-// create-checkout + stripe-webhook Edge Functions remain deployed and
-// untouched — they're working code and re-pricing later is a copy-only
-// flip back. employer.html (the gated dashboard) is unchanged; existing
-// employer accounts can still sign in and manage listings.
 
 // ─── SOCIAL PROOF ─────────────────────────────────
-// Phase 9 scaffold. Section is hidden by default; it reveals itself when
-// either array has at least one entry. Populate these two arrays with real
-// content (no placeholders) and the section appears on reload.
-//
-// TESTIMONIALS: 3+ real quotes unlocks the testimonials strip. Each needs
-//   quote + name + detail (role, location, or situation). Colors rotate
-//   through navy/amber/terra for the initial letter avatar.
-// EMPLOYER_LOGOS: 1+ verified employer unlocks the logo wall. If an item
-//   has `caseStudy`, it renders as a one-sentence line below the logos.
-const WFH_TESTIMONIALS = [
-  // { quote: "…", name: "…", detail: "…" },
-];
-const WFH_EMPLOYER_LOGOS = [
-  // { name: "Acme Corp", logo: "/assets/logos/acme.svg", href: "https://acme.com",
-  //   caseStudy: "Hiring ex-retail workers as fulfillment team leads — 4 placed in 90 days." },
-];
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function safeUrl(u){try{const p=new URL(u,window.location.origin);return['http:','https:','mailto:'].includes(p.protocol)?p.href:'#';}catch{return'#';}}
+// Section stays hidden until either array has a real entry.
+// TESTIMONIALS: 3+ real quotes ({ quote, name, detail }).
+// EMPLOYER_LOGOS: 1+ verified employer ({ name, logo, href, caseStudy }).
+const WFH_TESTIMONIALS = [];
+const WFH_EMPLOYER_LOGOS = [];
 function renderSocialProof(){
   const sec=document.getElementById('social-proof');
   const grid=document.getElementById('testi-grid');
@@ -661,24 +486,18 @@ function renderSocialProof(){
     grid.hidden=false;
   }else{grid.hidden=true;}
   if(WFH_EMPLOYER_LOGOS.length){
-    const head='<div class="logo-wall-head">Trusted by hiring teams at</div>';
+    const head='<div class="logo-wall-head">Hiring teams we work with</div>';
     const items=WFH_EMPLOYER_LOGOS.map(e=>{
-      const inner=e.logo
-        ? `<img src="${esc(e.logo)}" alt="${esc(e.name)}" loading="lazy"/>`
-        : `<span class="logo-item-name">${esc(e.name)}</span>`;
-      return e.href
-        ? `<a class="logo-item" href="${safeUrl(e.href)}" rel="noopener" target="_blank" aria-label="${esc(e.name)}">${inner}</a>`
-        : `<div class="logo-item" aria-label="${esc(e.name)}">${inner}</div>`;
+      const inner=e.logo?`<img src="${esc(e.logo)}" alt="${esc(e.name)}" loading="lazy"/>`:`<span class="logo-item-name">${esc(e.name)}</span>`;
+      return e.href?`<a class="logo-item" href="${safeUrl(e.href)}" rel="noopener" target="_blank" aria-label="${esc(e.name)}">${inner}</a>`:`<div class="logo-item" aria-label="${esc(e.name)}">${inner}</div>`;
     }).join('');
-    const caseStudies=WFH_EMPLOYER_LOGOS.filter(e=>e.caseStudy)
-      .map(e=>`<div class="logo-case">"${esc(e.caseStudy)}" — ${esc(e.name)}</div>`).join('');
-    wall.innerHTML=head+items+caseStudies;
-    wall.hidden=false;
+    const cs=WFH_EMPLOYER_LOGOS.filter(e=>e.caseStudy).map(e=>`<div class="logo-case">"${esc(e.caseStudy)}" &mdash; ${esc(e.name)}</div>`).join('');
+    wall.innerHTML=head+items+cs;wall.hidden=false;
   }else{wall.hidden=true;}
   if(WFH_TESTIMONIALS.length||WFH_EMPLOYER_LOGOS.length)sec.hidden=false;
 }
 
-const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
 document.addEventListener('DOMContentLoaded',()=>{loadStats();loadFeat();renderSocialProof();});
 </script>
