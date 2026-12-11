@@ -455,7 +455,8 @@ async function loadFeat(){
 }
 function mkCard(j){
   const pay=j.pay_min?(j.pay_type==='hourly'?`$${+j.pay_min}&ndash;${+j.pay_max||+j.pay_min}/hr`:`$${Math.round(+j.pay_min/1000)}K${j.pay_max?`&ndash;${Math.round(+j.pay_max/1000)}K`:''}/yr`):'';
-  const loc=j.is_remote?'Remote':([j.location_city,j.location_state].filter(Boolean).join(', ')||'Location varies');
+  const city=j.location_city||'',st=j.location_state||'';
+  const loc=j.is_remote?'Remote':((st&&city.toLowerCase().endsWith(st.toLowerCase())?city:[city,st].filter(Boolean).join(', '))||'Location varies');
   const tag=j.is_entry_level_highlighted?'Career-change friendly':j.is_senior_friendly?'50+ friendly':'';
   return `<a class="job" href="jobs.html"><div class="job-t">${esc(j.title)}</div><div class="job-e">${esc(j.employer_name||'')}</div>`
     +`<div class="job-m"><span>${esc(loc)}</span>${pay?`<span>${pay}</span>`:''}${tag?`<span class="hl">${tag}</span>`:''}</div></a>`;
